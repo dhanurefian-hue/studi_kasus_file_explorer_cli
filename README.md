@@ -72,6 +72,16 @@ Mengimplementasikan kelas `BTree(order=...)` untuk mengindeks ukuran berkas (*in
 - **Pencarian Rentang (`find_range(low, high)`):** Mengembalikan tuple berisi daftar entri dalam interval $[\text{low}, \text{high}]$ beserta jumlah *node* yang dikunjungi (`visited`).
   
 ### 3.3 Integrasi Backend CLI
+Pada `main.py`, kedua modul diinisialisasi di dalam loop interaktif `vfs>` menggunakan `ht = HashTable()` dan `bt = BTree(order=16)` dengan perintah berikut:
+
+| Perintah CLI | Fungsi |
+| :--- | :--- |
+| `put <path> <size>` | Menyimpan *path* ke `HashTable`, mengindeks ukuran ke `BTree`, dan menampilkan `load_factor`. |
+| `get <path>` | Mengambil metadata berkas dari `HashTable` berdasarkan *path*. |
+| `rm <path>` | Menghapus berkas dari `HashTable` dan menyinkronkan penghapusan pada `BTree`. |
+| `find-size <min> <max>` | Menjalankan `bt.find_range(low, high)` dan menampilkan berkas dalam rentang beserta jumlah *node* dikunjungi. |
+| `ht-stats` | Menampilkan jumlah elemen (`Size`), kapasitas (`Capacity`), dan rasio `Load Factor`. |
+| `exit` / `quit` | Keluar dari antarmuka interaktif CLI. |
 
 ### 3.4 Modul Tambahan
 
