@@ -21,42 +21,43 @@ class VFSGraph:
         self.nodes.append(root)
         self.adj.append([])
 
-    def add_node(self, parent_id, name, is_dir=False, size=0):
+    def add_node(self, parent_id, name, is_dir=False, size=0, is_link=False, target_id=None):
         new_id = len(self.nodes)
-        new_node = Node(new_id, name, is_dir, size)
+        new_node = Node(new_id, name, is_dir, size, is_link, target_id)
         self.nodes.append(new_node)
         self.adj.append([])
         self.adj[parent_id].append(new_id)
         return new_node
+    def is_valid_node(self, node_id):
+        return node_id is not None and 0 <= node_id < len(self.nodes) and self.nodes[node_id] is not None
 
 def traverse_graph(graph, current_id, visited=None):
     
     if visited is None:
-        visited = set()
+        visited = [False] * len(graph.nodes)
 
-    if current_id not in graph.nodes:
+    if not graph.is_valid_node(current_id):
         print(f"ID {current_id} -> [BROKEN LINK]")
         return
     
     current_node = graph.nodes[current_id]
-    if current_node in visited:
+    if visited[current_id]:
         print(f"[Cycle Terdeteksi di: {current_node.name}] - Traversal Dihentikan untuk cabang ini!")
         return 
 
-    visited.add(current_node)
+    visited[current_id] = True
     if current_node.is_link:
-        
-        if current_node.target_id not in graph.nodes:
+        target_id = current_node.target_id
+        if not graph.is_valid_node(target_id):
             print(f"Link '{current_node.name}' -> [BROKEN LINK] (Target ID {current_node.target_id} sudah dihapus)")
         else:
-            target = graph.nodes[current_node.target_id]
+            target = graph.nodes[target_id]
             print(f"Link '{current_node.name}' -> mengarah ke '{target.name}'")
             
-            traverse_graph(graph, current_node.target_id, visited)
+            traverse_graph(graph,target_id, visited)
         return
+    print(f"Mengunjungi: {current_node.name}")
 
-
-    for neighbor_id in graph.adj.get(current_id, []):
-        traverse_graph(graph,neighbor_id, visited)
-      
+    for neighbor_id in graph.adj[current_id]:
+        traverse_graph(graph, neighbor_id, visited)
      
