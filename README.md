@@ -19,6 +19,10 @@ Pada sistem berkas virtual berbasis baris perintah (**CLI Virtual File Explorer*
 - **Pencarian berdasarkan rentang ukuran berkas** membutuhkan indeks terurut yang mampu menyaring interval nilai tanpa memeriksa seluruh entri satu per satu.
 
 ### 1.2 Rumusan Masalah
+1. Bagaimana merancang dan mengimplementasikan **Hash Table** berbasis *array* ukuran tetap dengan metode *separate chaining* serta mekanisme *resize* otomatis ketika $\text{load factor} > 0.75$ untuk memetakan *path* ke entri berkas?
+2. Bagaimana merancang dan mengimplementasikan **B-Tree** beserta logika *split node*, *lazy deletion*, dan pencarian rentang (`find_range` / `find --size`) ke dalam antarmuka CLI?
+3. Bagaimana pengaruh perbedaan nilai *order* pada B-Tree (`3`, `16`, dan `128`) terhadap jumlah *node* yang dikunjungi (`visited`) saat melakukan pencarian rentang?
+4. Bagaimana mengintegrasikan struktur hierarki folder (BST), hubungan *containment* dan *symlink* pada Directed Graph, serta antarmuka REPL CLI menjadi satu sistem utuh?
 
 ### 1.3 Tujuan
 
