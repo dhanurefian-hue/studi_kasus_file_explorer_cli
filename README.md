@@ -64,3 +64,10 @@ Implementasi sistem berkas virtual berbasis *Command-Line Interface* (CLI) mengg
 | **3** | 2 kunci | 200 | `5000 - 10000` | 51 | **59** |
 | **16** | 15 kunci | 200 | `5000 - 10000` | 51 | **10** |
 | **128** | 127 kunci | 200 | `5000 - 10000` | 51 | **3** |
+
+#### Analisis Perbandingan & Trade-Off
+1. **Konsistensi Keluaran:** Ketiga konfigurasi mengembalikan himpunan hasil yang identik, yaitu **51 entri** (`/file_50.dat` hingga `/file_100.dat`), membuktikan akurasi algoritma *insert*, *split*, dan *range search*.
+2. **Penurunan Drastis Kunjungan Node:** Peningkatan *order* memangkas kunjungan *node* secara signifikan—dari **59 node** (`order=3`) turun **~83%** menjadi **10 node** (`order=16`), hingga hanya **3 node** (`order=128`) karena tinggi pohon menjadi jauh lebih rendah.
+3. **Trade-Off Memori & Komputasi Internal:** Order besar meminimalkan perpindahan antar-*node* (unggul untuk I/O blok/disk), namun membutuhkan alokasi memori per *node* yang lebih besar dan lebih banyak perbandingan kunci di dalam satu *node*.
+
+---
