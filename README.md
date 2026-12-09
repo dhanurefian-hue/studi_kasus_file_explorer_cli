@@ -65,6 +65,11 @@ Mengimplementasikan kelas `HashTable` menggunakan *array bucket* dengan *linked 
 - **Pemantauan Statistik:** Menggunakan metode `load_factor()`, atribut `capacity`, dan `__len__()`.
 
 ### 3.2 Modul B-Tree
+Mengimplementasikan kelas `BTree(order=...)` untuk mengindeks ukuran berkas (*integer* dalam byte) beserta metadata *path* berkas:
+- **Struktur Node & Entri:** Setiap entri direpresentasikan oleh objek `BTreeEntry(key, value)` yang tersimpan terurut di dalam *node*.
+- **Penyisipan & Split (`insert`):** Menempatkan ukuran berkas ke *leaf node* dan melakukan pemecahan *node* (*split*) secara rekursif ke atas saat kapasitas penuh.
+- **Penghapusan (`delete`):** Menandai/menghapus entri ukuran berkas saat perintah `rm` dijalankan agar sinkron dengan Hash Table.
+- **Pencarian Rentang (`find_range(low, high)`):** Mengembalikan tuple berisi daftar entri dalam interval $[\text{low}, \text{high}]$ beserta jumlah *node* yang dikunjungi (`visited`).
 
 ### 3.3 Integrasi Backend CLI
 
