@@ -21,4 +21,16 @@ Implementasi sistem berkas virtual berbasis *Command-Line Interface* (CLI) mengg
 
 ---
 
+## 2. Landasan Teori
+
+### 2.1 Hash Table
+
+### 2.2 B-Tree
+
+### 2.3 Binary Search Tree (BST)
+
+### 2.4 Directed Graph & Penanganan Cycle
+
+---
+
 
