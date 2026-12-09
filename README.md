@@ -58,6 +58,11 @@ dengan $n$ adalah jumlah elemen tersimpan dan $m$ adalah kapasitas *array bucket
 ## 3. Perancangan & Implementasi Sistem
 
 ### 3.1 Modul Hash Table
+Mengimplementasikan kelas `HashTable` menggunakan *array bucket* dengan *linked list node*:
+- **Struktur Bucket & Node Chaining:** Setiap slot menyimpan kepala rantai *node* berisi pasangan `(path, value)` dan pointer ke *node* berikutnya.
+- **`insert(path, value)`:** Menghitung indeks *hash*, memperbarui nilai jika *path* sudah ada, atau menyisipkan *node* baru. Jika `load_factor() > 0.75`, kapasitas digandakan dan seluruh elemen di-*rehash*.
+- **`get(path)` & `remove(path)`:** Menelusuri rantai pada *bucket* terkait untuk membaca atau menghapus entri dengan kompleksitas rata-rata $O(1)$.
+- **Pemantauan Statistik:** Menggunakan metode `load_factor()`, atribut `capacity`, dan `__len__()`.
 
 ### 3.2 Modul B-Tree
 
