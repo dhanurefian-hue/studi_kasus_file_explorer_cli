@@ -88,12 +88,21 @@ Pada `main.py`, kedua modul diinisialisasi di dalam loop interaktif `vfs>` mengg
 2. Menyesuaikan direktori kerja ke folder `studi_kasus_file_explorer_cli` dan menggunakan launcher `py` di Windows agar modul lokal terbaca tanpa `ModuleNotFoundError`.
 3. Memperbaiki `SyntaxError` di akhir berkas sehingga program berjalan lancar dengan `py -u main.py`.
 ### 3.4 Modul Tambahan
+#### Skenario & Dataset
+- **Dataset:** 200 entri berkas sintetis dengan kunci ukuran kelipatan 100 (`key = i * 100` untuk $i = 1 \dots 200$, rentang `100`–`20.000` byte) dan nilai `'/file_i.dat'`.
+- **Konfigurasi Uji:** `order = 3`, `order = 16`, dan `order = 128`.
+- **Kueri Pencarian:** `find_range(5000, 10000)`.
 
 ---
 
 ## 4. Pengujian Fungsional & Eksperimen
 
 ### 4.1 Pengujian Fungsional CLI
+Pengujian dilakukan melalui prompt `vfs>` (`py -u main.py`):
+- **`put` & `ht-stats`:** Memperbarui jumlah elemen dan rasio `load_factor` secara *real-time*, termasuk memicu *resize* otomatis saat $\alpha > 0.75$.
+- **`get`:** Mengembalikan metadata secara akurat untuk *path* terdaftar, serta menampilkan pesan `Path tidak ditemukan.` untuk *path* yang tidak ada.
+- **`find-size`:** Mengembalikan daftar berkas secara terurut dalam batas minimum dan maksimum beserta jumlah *node* B-Tree yang dikunjungi.
+- **`rm`:** Menghapus berkas dari `HashTable` dan `BTree` sehingga tidak lagi muncul pada kueri pencarian berikutnya.
 
 ### 4.2 Eksperimen 1: Performa BST
 
