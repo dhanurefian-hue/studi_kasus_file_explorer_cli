@@ -1,4 +1,4 @@
-
+from bst import BST
 class Node:
     def __init__(self, node_id, name, parent_id=None, is_dir=False, size=0, is_link=False, target_id=None):
         self.node_id = node_id
@@ -8,6 +8,7 @@ class Node:
         self.size = size
         self.is_link = is_link
         self.target_id = target_id
+        self.children_bst = BST() if is_dir else None
 
 
 class VFSGraph:
@@ -23,23 +24,36 @@ class VFSGraph:
         self.adj.append([])
 
     def add_node(self, parent_id, name, is_dir=False, size=0, is_link=False, target_id=None):
+        if not self.is_valid_node(parent_id):
+            return None
+        parent_node = self.nodes[parent_id]
+        if not parent_node.is_dir:
+            return None
+        if parent_node.children_bst.search(name) is not None:
+            return None
         new_id = len(self.nodes)
         new_node = Node(new_id, name, parent_id=parent_id, is_dir=is_dir, size=size, is_link=is_link, target_id=target_id)
         self.nodes.append(new_node)
         self.adj.append([])
         self.adj[parent_id].append(new_id)
+
+        parent_node.children_bst.insert(name, new_id)
         return new_node
+        
     def is_valid_node(self, node_id):
         return node_id is not None and 0 <= node_id < len(self.nodes) and self.nodes[node_id] is not None
     def remove_node(self, target_id):
-    
         if target_id == 0 or not self.is_valid_node(target_id):
             return False
         target_node = self.nodes[target_id]
         parent_id = target_node.parent_id
 
-        if self.is_valid_node(parent_id) and target_id in self.adj[parent_id]:
-            self.adj[parent_id].remove(target_id)
+        if self.is_valid_node(parent_id):
+            if target_id in self.adj[parent_id]:
+                self.adj[parent_id].remove(target_id)
+            parent_node = self.nodes[parent_id]
+            if parent_node.children_bst is not None:
+                parent_node.children_bst.delete(target_node.name)
 
         for child_id in list(self.adj[target_id]):
             self.remove_node(child_id)
