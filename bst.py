@@ -1,7 +1,5 @@
-import nt
 
-
-class BSTnode:
+class BSTNode:
     def __init__(self, name, node_id):
         self.name = name
         self.node_id = node_id
@@ -14,31 +12,23 @@ class BST:
 
     def insert(self, name, node_id):
         if self.root is None:
-            self.root = BSTnode(name, node_id)
+            self.root = BSTNode(name, node_id)
             return True
         return self._insert_recursive(self.root, name, node_id)
 
     def _insert_recursive(self, current_node, name, node_id):
-        if current_node == current_node:
+        if name == current_node.name:
             return False
-        
-
         elif name < current_node.name:
             if current_node.left is None:
-                current_node.left = BSTnode(name, node_id)
+                current_node.left = BSTNode(name, node_id)
                 return True
             return self._insert_recursive(current_node.left, name, node_id)
-        elif name > current_node.name:
-            if current_node.right is None:
-                current_node.right = BSTnode(name, node_id)
-                return True
-            else:
-                return self._insert_recursive(current_node.right, name, node_id)
         else:
-            name = current_node.name  
-            print(f"Error: File atau folder '{name}' sudah ada!")
-            return False   
-    
+            if current_node.right is None:
+                current_node.right = BSTNode(name, node_id)
+                return True
+            return self._insert_recursive(current_node.right, name, node_id)
     def search(self, name):
         return self._search_recursive(self.root, name)
 
@@ -63,7 +53,7 @@ class BST:
             self._inorder_recursive(current_node.left, result)
             result.append((current_node.name, current_node.node_id))
             self._inorder_recursive(current_node.right, result)
-            print(current_node.name)
+            
     def delete(self, name):
         self.root = self._delete_recursive(self.root, name)
 
