@@ -10,3 +10,15 @@ Implementasi sistem berkas virtual berbasis *Command-Line Interface* (CLI) mengg
 | :--- | :---: |
 | **Dhanu Refian Majid** |
 | **Muhammad Fadhil** |`1519625061` |
+
+---
+
+## 1. Pendahuluan
+
+### 1.2 Rumusan Masalah
+
+### 1.3 Tujuan
+
+---
+
+
