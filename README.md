@@ -83,6 +83,10 @@ Pada `main.py`, kedua modul diinisialisasi di dalam loop interaktif `vfs>` mengg
 | `ht-stats` | Menampilkan jumlah elemen (`Size`), kapasitas (`Capacity`), dan rasio `Load Factor`. |
 | `exit` / `quit` | Keluar dari antarmuka interaktif CLI. |
 
+**Catatan Penyelesaian Kendala Teknis:**
+1. Mengganti kerangka awal (`skeleton`) pada `main.py` dengan logika integrasi `HashTable` dan `BTree`.
+2. Menyesuaikan direktori kerja ke folder `studi_kasus_file_explorer_cli` dan menggunakan launcher `py` di Windows agar modul lokal terbaca tanpa `ModuleNotFoundError`.
+3. Memperbaiki `SyntaxError` di akhir berkas sehingga program berjalan lancar dengan `py -u main.py`.
 ### 3.4 Modul Tambahan
 
 ---
