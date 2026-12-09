@@ -44,6 +44,10 @@ $$\alpha = \frac{n}{m}$$
 dengan $n$ adalah jumlah elemen tersimpan dan $m$ adalah kapasitas *array bucket*. Ketika $\alpha > 0.75$, kapasitas *array* diperbesar dan seluruh entri di-*rehash* untuk mempertahankan kompleksitas pencarian rata-rata $O(1)$.
 
 ### 2.2 B-Tree
+**B-Tree** adalah pohon pencarian seimbang multi-cabang (*multi-way balanced search tree*) dengan parameter *order* ($m$) yang menentukan batas maksimum anak dan kunci pada setiap *node*. Operasi utama yang diterapkan meliputi:
+- **Split Node:** Memecah *node* penuh menjadi dua bagian dan mempromosikan kunci median ke *node* induk untuk menjaga keseimbangan tinggi pohon.
+- **Lazy Deletion:** Menandai entri sebagai terhapus (*deleted*) tanpa merestrukturisasi pohon secara langsung agar penghapusan berjalan cepat dan entri terabaikan pada kueri berikutnya.
+- **Range Search (`find_range`):** Penelusuran terurut pada interval kunci $[\text{low}, \text{high}]$ dengan hanya mengunjungi cabang yang beririsan dengan batas rentang tersebut.
 
 ### 2.3 Binary Search Tree (BST)
 
