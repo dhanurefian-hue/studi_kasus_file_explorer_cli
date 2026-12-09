@@ -1,1 +1,97 @@
 # studi_kasus_file_explorer_cli
+
+Implementasi sistem berkas virtual berbasis *Command-Line Interface* (CLI) menggunakan struktur data **Hash Table**, **B-Tree**, **Binary Search Tree (BST)**, dan **Directed Graph**.
+
+> **Program Studi:** Sistem dan Teknologi Informasi  
+> **Fakultas:** Fakultas Teknik — Universitas Negeri Jakarta  
+> **Tahun:** 2026
+
+| Nama | NIM |
+| :--- | :---: |
+| **Dhanu Refian Majid** |
+| **Muhammad Fadhil** |`1519625061` |
+
+---
+
+## 1. Pendahuluan
+Pada sistem berkas virtual berbasis baris perintah (**CLI Virtual File Explorer**), pengelolaan struktur direktori, tautan simbolik (*symlink*), serta pencarian metadata berkas membutuhkan kombinasi struktur data yang tepat agar sistem tetap responsif seiring bertambahnya jumlah berkas dan folder:
+- **Pencarian berdasarkan *path* absolut** membutuhkan akses langsung dengan kompleksitas waktu mendekati konstan $O(1)$.
+- **Pencarian berdasarkan rentang ukuran berkas** membutuhkan indeks terurut yang mampu menyaring interval nilai tanpa memeriksa seluruh entri satu per satu.
+
+### 1.2 Rumusan Masalah
+1. Bagaimana merancang dan mengimplementasikan **Hash Table** berbasis *array* ukuran tetap dengan metode *separate chaining* serta mekanisme *resize* otomatis ketika $\text{load factor} > 0.75$ untuk memetakan *path* ke entri berkas?
+2. Bagaimana merancang dan mengimplementasikan **B-Tree** beserta logika *split node*, *lazy deletion*, dan pencarian rentang (`find_range` / `find --size`) ke dalam antarmuka CLI?
+3. Bagaimana pengaruh perbedaan nilai *order* pada B-Tree (`3`, `16`, dan `128`) terhadap jumlah *node* yang dikunjungi (`visited`) saat melakukan pencarian rentang?
+4. Bagaimana mengintegrasikan struktur hierarki folder (BST), hubungan *containment* dan *symlink* pada Directed Graph, serta antarmuka REPL CLI menjadi satu sistem utuh?
+
+### 1.3 Tujuan
+- Mengimplementasikan struktur data **Hash Table** (bobot 15%) dengan *collision resolution* menggunakan *chaining* dan *resize* otomatis saat $\alpha > 0.75$.
+- Mengimplementasikan struktur data **B-Tree** (bobot 20%) untuk pengindeksan ukuran berkas lengkap dengan operasi *split node*, *lazy deletion*, dan *range search*.
+- Menganalisis performa traversal B-Tree melalui **Eksperimen 2** pada konfigurasi *order* `3`, `16`, dan `128` berdasarkan jumlah *node* yang dikunjungi.
+- Menyediakan fondasi integrasi *backend* untuk digabungkan dengan modul Tree (BST), Directed Graph, dan antarmuka CLI tim.
+
+---
+
+## 2. Landasan Teori
+
+### 2.1 Hash Table
+**Hash Table** adalah struktur data berbasis pasangan kunci-nilai (*key-value*) yang memetakan kunci (*path* berkas) ke indeks *bucket* pada sebuah *array*. Ketika terjadi tabrakan indeks (*collision*), metode **separate chaining** menyimpan entri tersebut ke dalam rantai *linked list* pada *bucket* yang bersangkutan.
+
+Load factor ($\alpha$) dirumuskan sebagai:
+
+$$\alpha = \frac{n}{m}$$
+
+dengan $n$ adalah jumlah elemen tersimpan dan $m$ adalah kapasitas *array bucket*. Ketika $\alpha > 0.75$, kapasitas *array* diperbesar dan seluruh entri di-*rehash* untuk mempertahankan kompleksitas pencarian rata-rata $O(1)$.
+
+### 2.2 B-Tree
+**B-Tree** adalah pohon pencarian seimbang multi-cabang (*multi-way balanced search tree*) dengan parameter *order* ($m$) yang menentukan batas maksimum anak dan kunci pada setiap *node*. Operasi utama yang diterapkan meliputi:
+- **Split Node:** Memecah *node* penuh menjadi dua bagian dan mempromosikan kunci median ke *node* induk untuk menjaga keseimbangan tinggi pohon.
+- **Lazy Deletion:** Menandai entri sebagai terhapus (*deleted*) tanpa merestrukturisasi pohon secara langsung agar penghapusan berjalan cepat dan entri terabaikan pada kueri berikutnya.
+- **Range Search (`find_range`):** Penelusuran terurut pada interval kunci $[\text{low}, \text{high}]$ dengan hanya mengunjungi cabang yang beririsan dengan batas rentang tersebut.
+
+### 2.3 Binary Search Tree (BST)
+
+### 2.4 Directed Graph & Penanganan Cycle
+
+---
+
+## 3. Perancangan & Implementasi Sistem
+
+### 3.1 Modul Hash Table
+
+### 3.2 Modul B-Tree
+
+### 3.3 Integrasi Backend CLI
+
+### 3.4 Modul Tambahan
+
+---
+
+## 4. Pengujian Fungsional & Eksperimen
+
+### 4.1 Pengujian Fungsional CLI
+
+### 4.2 Eksperimen 1: Performa BST
+
+### 4.3 Eksperimen 2: Analisis Order B-Tree
+#### Skenario & Dataset
+- **Dataset:** 200 entri berkas sintetis dengan kunci ukuran kelipatan 100 (`key = i * 100` untuk $i = 1 \dots 200$, rentang `100`–`20.000` byte) dan nilai `'/file_i.dat'`.
+- **Konfigurasi Uji:** `order = 3`, `order = 16`, dan `order = 128`.
+- **Kueri Pencarian:** `find_range(5000, 10000)`.
+
+  #### Hasil Rekapitulasi Node Dikunjungi (`visited`)
+
+| Order B-Tree | Kapasitas Maks. Kunci/Node | Jumlah Data Uji | Rentang Pencarian (Byte) | Item Ditemukan | Node Dikunjungi (`visited`) |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **3** | 2 kunci | 200 | `5000 - 10000` | 51 | **59** |
+| **16** | 15 kunci | 200 | `5000 - 10000` | 51 | **10** |
+| **128** | 127 kunci | 200 | `5000 - 10000` | 51 | **3** |
+
+#### Analisis Perbandingan & Trade-Off
+1. **Konsistensi Keluaran:** Ketiga konfigurasi mengembalikan himpunan hasil yang identik, yaitu **51 entri** (`/file_50.dat` hingga `/file_100.dat`), membuktikan akurasi algoritma *insert*, *split*, dan *range search*.
+2. **Penurunan Drastis Kunjungan Node:** Peningkatan *order* memangkas kunjungan *node* secara signifikan—dari **59 node** (`order=3`) turun **~83%** menjadi **10 node** (`order=16`), hingga hanya **3 node** (`order=128`) karena tinggi pohon menjadi jauh lebih rendah.
+3. **Trade-Off Memori & Komputasi Internal:** Order besar meminimalkan perpindahan antar-*node* (unggul untuk I/O blok/disk), namun membutuhkan alokasi memori per *node* yang lebih besar dan lebih banyak perbandingan kunci di dalam satu *node*.
+
+---
+
+
