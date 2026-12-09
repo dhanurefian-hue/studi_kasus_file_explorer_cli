@@ -25,12 +25,23 @@ Pada sistem berkas virtual berbasis baris perintah (**CLI Virtual File Explorer*
 4. Bagaimana mengintegrasikan struktur hierarki folder (BST), hubungan *containment* dan *symlink* pada Directed Graph, serta antarmuka REPL CLI menjadi satu sistem utuh?
 
 ### 1.3 Tujuan
+- Mengimplementasikan struktur data **Hash Table** (bobot 15%) dengan *collision resolution* menggunakan *chaining* dan *resize* otomatis saat $\alpha > 0.75$.
+- Mengimplementasikan struktur data **B-Tree** (bobot 20%) untuk pengindeksan ukuran berkas lengkap dengan operasi *split node*, *lazy deletion*, dan *range search*.
+- Menganalisis performa traversal B-Tree melalui **Eksperimen 2** pada konfigurasi *order* `3`, `16`, dan `128` berdasarkan jumlah *node* yang dikunjungi.
+- Menyediakan fondasi integrasi *backend* untuk digabungkan dengan modul Tree (BST), Directed Graph, dan antarmuka CLI tim.
 
 ---
 
 ## 2. Landasan Teori
 
 ### 2.1 Hash Table
+**Hash Table** adalah struktur data berbasis pasangan kunci-nilai (*key-value*) yang memetakan kunci (*path* berkas) ke indeks *bucket* pada sebuah *array*. Ketika terjadi tabrakan indeks (*collision*), metode **separate chaining** menyimpan entri tersebut ke dalam rantai *linked list* pada *bucket* yang bersangkutan.
+
+Load factor ($\alpha$) dirumuskan sebagai:
+
+$$\alpha = \frac{n}{m}$$
+
+dengan $n$ adalah jumlah elemen tersimpan dan $m$ adalah kapasitas *array bucket*. Ketika $\alpha > 0.75$, kapasitas *array* diperbesar dan seluruh entri di-*rehash* untuk mempertahankan kompleksitas pencarian rata-rata $O(1)$.
 
 ### 2.2 B-Tree
 
@@ -78,3 +89,5 @@ Pada sistem berkas virtual berbasis baris perintah (**CLI Virtual File Explorer*
 3. **Trade-Off Memori & Komputasi Internal:** Order besar meminimalkan perpindahan antar-*node* (unggul untuk I/O blok/disk), namun membutuhkan alokasi memori per *node* yang lebih besar dan lebih banyak perbandingan kunci di dalam satu *node*.
 
 ---
+
+
