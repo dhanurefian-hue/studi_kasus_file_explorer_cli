@@ -58,18 +58,51 @@ dengan $n$ adalah jumlah elemen tersimpan dan $m$ adalah kapasitas *array bucket
 ## 3. Perancangan & Implementasi Sistem
 
 ### 3.1 Modul Hash Table
+Mengimplementasikan kelas `HashTable` menggunakan *array bucket* dengan *linked list node*:
+- **Struktur Bucket & Node Chaining:** Setiap slot menyimpan kepala rantai *node* berisi pasangan `(path, value)` dan pointer ke *node* berikutnya.
+- **`insert(path, value)`:** Menghitung indeks *hash*, memperbarui nilai jika *path* sudah ada, atau menyisipkan *node* baru. Jika `load_factor() > 0.75`, kapasitas digandakan dan seluruh elemen di-*rehash*.
+- **`get(path)` & `remove(path)`:** Menelusuri rantai pada *bucket* terkait untuk membaca atau menghapus entri dengan kompleksitas rata-rata $O(1)$.
+- **Pemantauan Statistik:** Menggunakan metode `load_factor()`, atribut `capacity`, dan `__len__()`.
 
 ### 3.2 Modul B-Tree
-
+Mengimplementasikan kelas `BTree(order=...)` untuk mengindeks ukuran berkas (*integer* dalam byte) beserta metadata *path* berkas:
+- **Struktur Node & Entri:** Setiap entri direpresentasikan oleh objek `BTreeEntry(key, value)` yang tersimpan terurut di dalam *node*.
+- **Penyisipan & Split (`insert`):** Menempatkan ukuran berkas ke *leaf node* dan melakukan pemecahan *node* (*split*) secara rekursif ke atas saat kapasitas penuh.
+- **Penghapusan (`delete`):** Menandai/menghapus entri ukuran berkas saat perintah `rm` dijalankan agar sinkron dengan Hash Table.
+- **Pencarian Rentang (`find_range(low, high)`):** Mengembalikan tuple berisi daftar entri dalam interval $[\text{low}, \text{high}]$ beserta jumlah *node* yang dikunjungi (`visited`).
+  
 ### 3.3 Integrasi Backend CLI
+Pada `main.py`, kedua modul diinisialisasi di dalam loop interaktif `vfs>` menggunakan `ht = HashTable()` dan `bt = BTree(order=16)` dengan perintah berikut:
 
+| Perintah CLI | Fungsi |
+| :--- | :--- |
+| `put <path> <size>` | Menyimpan *path* ke `HashTable`, mengindeks ukuran ke `BTree`, dan menampilkan `load_factor`. |
+| `get <path>` | Mengambil metadata berkas dari `HashTable` berdasarkan *path*. |
+| `rm <path>` | Menghapus berkas dari `HashTable` dan menyinkronkan penghapusan pada `BTree`. |
+| `find-size <min> <max>` | Menjalankan `bt.find_range(low, high)` dan menampilkan berkas dalam rentang beserta jumlah *node* dikunjungi. |
+| `ht-stats` | Menampilkan jumlah elemen (`Size`), kapasitas (`Capacity`), dan rasio `Load Factor`. |
+| `exit` / `quit` | Keluar dari antarmuka interaktif CLI. |
+
+**Catatan Penyelesaian Kendala Teknis:**
+1. Mengganti kerangka awal (`skeleton`) pada `main.py` dengan logika integrasi `HashTable` dan `BTree`.
+2. Menyesuaikan direktori kerja ke folder `studi_kasus_file_explorer_cli` dan menggunakan launcher `py` di Windows agar modul lokal terbaca tanpa `ModuleNotFoundError`.
+3. Memperbaiki `SyntaxError` di akhir berkas sehingga program berjalan lancar dengan `py -u main.py`.
 ### 3.4 Modul Tambahan
+#### Skenario & Dataset
+- **Dataset:** 200 entri berkas sintetis dengan kunci ukuran kelipatan 100 (`key = i * 100` untuk $i = 1 \dots 200$, rentang `100`–`20.000` byte) dan nilai `'/file_i.dat'`.
+- **Konfigurasi Uji:** `order = 3`, `order = 16`, dan `order = 128`.
+- **Kueri Pencarian:** `find_range(5000, 10000)`.
 
 ---
 
 ## 4. Pengujian Fungsional & Eksperimen
 
 ### 4.1 Pengujian Fungsional CLI
+Pengujian dilakukan melalui prompt `vfs>` (`py -u main.py`):
+- **`put` & `ht-stats`:** Memperbarui jumlah elemen dan rasio `load_factor` secara *real-time*, termasuk memicu *resize* otomatis saat $\alpha > 0.75$.
+- **`get`:** Mengembalikan metadata secara akurat untuk *path* terdaftar, serta menampilkan pesan `Path tidak ditemukan.` untuk *path* yang tidak ada.
+- **`find-size`:** Mengembalikan daftar berkas secara terurut dalam batas minimum dan maksimum beserta jumlah *node* B-Tree yang dikunjungi.
+- **`rm`:** Menghapus berkas dari `HashTable` dan `BTree` sehingga tidak lagi muncul pada kueri pencarian berikutnya.
 
 ### 4.2 Eksperimen 1: Performa BST
 
