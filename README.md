@@ -44,3 +44,23 @@ Implementasi sistem berkas virtual berbasis *Command-Line Interface* (CLI) mengg
 ### 3.4 Modul Tambahan
 
 ---
+
+## 4. Pengujian Fungsional & Eksperimen
+
+### 4.1 Pengujian Fungsional CLI
+
+### 4.2 Eksperimen 1: Performa BST
+
+### 4.3 Eksperimen 2: Analisis Order B-Tree
+#### Skenario & Dataset
+- **Dataset:** 200 entri berkas sintetis dengan kunci ukuran kelipatan 100 (`key = i * 100` untuk $i = 1 \dots 200$, rentang `100`–`20.000` byte) dan nilai `'/file_i.dat'`.
+- **Konfigurasi Uji:** `order = 3`, `order = 16`, dan `order = 128`.
+- **Kueri Pencarian:** `find_range(5000, 10000)`.
+
+  #### Hasil Rekapitulasi Node Dikunjungi (`visited`)
+
+| Order B-Tree | Kapasitas Maks. Kunci/Node | Jumlah Data Uji | Rentang Pencarian (Byte) | Item Ditemukan | Node Dikunjungi (`visited`) |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **3** | 2 kunci | 200 | `5000 - 10000` | 51 | **59** |
+| **16** | 15 kunci | 200 | `5000 - 10000` | 51 | **10** |
+| **128** | 127 kunci | 200 | `5000 - 10000` | 51 | **3** |
