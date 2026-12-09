@@ -14,6 +14,9 @@ Implementasi sistem berkas virtual berbasis *Command-Line Interface* (CLI) mengg
 ---
 
 ## 1. Pendahuluan
+Pada sistem berkas virtual berbasis baris perintah (**CLI Virtual File Explorer**), pengelolaan struktur direktori, tautan simbolik (*symlink*), serta pencarian metadata berkas membutuhkan kombinasi struktur data yang tepat agar sistem tetap responsif seiring bertambahnya jumlah berkas dan folder:
+- **Pencarian berdasarkan *path* absolut** membutuhkan akses langsung dengan kompleksitas waktu mendekati konstan $O(1)$.
+- **Pencarian berdasarkan rentang ukuran berkas** membutuhkan indeks terurut yang mampu menyaring interval nilai tanpa memeriksa seluruh entri satu per satu.
 
 ### 1.2 Rumusan Masalah
 
