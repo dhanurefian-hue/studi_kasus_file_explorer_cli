@@ -50,14 +50,20 @@ dengan $n$ adalah jumlah elemen tersimpan dan $m$ adalah kapasitas *array bucket
 - **Range Search (`find_range`):** Penelusuran terurut pada interval kunci $[\text{low}, \text{high}]$ dengan hanya mengunjungi cabang yang beririsan dengan batas rentang tersebut.
 
 ### 2.3 Binary Search Tree (BST)
-Binary Search Tree (BST) adalah struktur data pohon berakar (rooted tree) berbasis node, di mana setiap node menyimpan sebuah kunci (nama berkas atau direktori) beserta referensi menuju anak kiri (left child) dan anak kanan (right child). BST mempertahankan sifat pengurutan berikut pada setiap node $u$:
-  $$\text{kunci}(\text{left}(u)) < \text{kunci}(u) < \text{kunci}(\text{right}(u))$$
+Binary Search Tree (BST) adalah struktur data pohon berakar (rooted tree) berbasis node, di mana setiap node menyimpan sebuah kunci (nama berkas atau direktori) beserta referensi menuju anak kiri (left child) dan anak kanan (right child). BST 
+Setiap *node* $u$ memenuhi sifat invarian pengurutan:
 
-Sifat tersebut memungkinkan operasi pencarian (search), penyisipan (insert), dan penghapusan (delete) berjalan dengan kompleksitas waktu rata-rata $O(\log n)$ apabila pohon terbentuk secara seimbang. Selain itu, penelusuran in-order traversal (kiri $\rightarrow$ akar $\rightarrow$ kanan) secara alami menghasilkan daftar seluruh elemen di dalam suatu direktori dalam urutan leksikografis (alfabetis) tanpa memerlukan algoritma pengurutan tambahan. Namun, apabila data dimasukkan dalam keadaan sudah terurut, BST dapat mengalami degenerasi menjadi pohon miring (skewed tree) dengan tinggi $h = n$, sehingga kompleksitas operasinya menurun menjadi $O(n)$.
+$$\text{kunci}(\text{left}(u)) < \text{kunci}(u) < \text{kunci}(\text{right}(u))$$
+
+Sifat ini membuat penelusuran *in-order traversal* (*kiri* $\rightarrow$ *akar* $\rightarrow$ *kanan*) secara alami menghasilkan daftar isi direktori yang terurut secara alfabetis ($A \rightarrow Z$) dengan kompleksitas pencarian rata-rata $O(\log n)$, meskipun dapat menurun menjadi $O(n)$ apabila data dimasukkan secara terurut (*skewed tree*).
 ### 2.4 Directed Graph & Penanganan Cycle
-Directed Graph (graf berarah) $G = (V, E)$ adalah struktur data non-linear yang tersusun atas himpunan simpul (vertices) $V$ dan himpunan sisi berarah (directed edges) $E \subseteq V \times V$. Pada Virtual File Explorer, setiap simpul $v \in V$ merepresentasikan entitas berkas, direktori, atau symbolic link, sedangkan setiap sisi berarah $(u, v) \in E$ merepresentasikan hubungan keanggotaan direktori (containment edge) maupun rujukan pintasan (symlink edge) dari tautan $u$ menuju target $v$.
-- Deteksi Cycle dengan Backtracking (Recursion Stack): Penelusuran mencatat status simpul yang sedang aktif pada jalur rekursi saat ini menggunakan larik penanda in_path. Jika penelusuran menemukan simpul $v$ dengan kondisi $\text{in\_path}[v] = \text{True}$, siklus terdeteksi dan cabang penelusuran tersebut segera dihentikan untuk mencegah perulangan tak terbatas (infinite loop). Setelah seluruh tetangga suatu simpul selesai dikunjungi, statusnya dikembalikan menjadi $\text{in\_path}[u] = \text{False}$ (backtracking) agar struktur DAG tidak terdeteksi secara keliru sebagai siklus.
-- Deteksi Broken Link: Apabila simpul target dari sebuah symbolic link telah dihapus (None) atau berada di luar rentang indeks yang valid, penelusuran menandai rujukan tersebut sebagai broken link tanpa menghentikan keseluruhan proses traversal.
+**Directed Graph** adalah struktur data non-linear $G = (V, E)$ yang terdiri atas himpunan simpul (*vertices*) $V$ sebagai representasi entitas berkas, direktori, atau *symbolic link*, serta himpunan sisi berarah (*directed edges*) $E \subseteq V \times V$ yang memodelkan hubungan induk-anak (*containment*) dan rujukan pintasan (*symlink*).
+
+Kompleksitas penelusuran graf menggunakan *Depth-First Search* (DFS) dirumuskan sebagai:
+
+$$T(V, E) = O(|V| + |E|)$$
+
+dengan $|V|$ adalah jumlah simpul dan $|E|$ adalah jumlah sisi berarah pada *adjacency list*. Untuk mencegah *infinite loop* saat *symlink* membentuk siklus (*cycle*) tanpa salah mendeteksi struktur *Directed Acyclic Graph* (DAG), algoritma melacak jalur rekursi aktif menggunakan larik `in_path` (*backtracking*) sekaligus memvalidasi target untuk mendeteksi *broken link*.
 ---
 ## 3. Perancangan & Implementasi Sistem
 
