@@ -33,4 +33,14 @@ Implementasi sistem berkas virtual berbasis *Command-Line Interface* (CLI) mengg
 
 ---
 
+## 3. Perancangan & Implementasi Sistem
 
+### 3.1 Modul Hash Table
+
+### 3.2 Modul B-Tree
+
+### 3.3 Integrasi Backend CLI
+
+### 3.4 Modul Tambahan
+
+---
