@@ -1,6 +1,7 @@
 from hash_table import HashTable
 from btree import BTree
 from graph import VFSGraph, traverse_graph
+from experiment import run_experiment_1, run_experiment_2
 
 
 def get_current_path(vfs, current_dir_id):
@@ -182,6 +183,9 @@ def main():
                     f"Size: {len(ht)} | Capacity: {ht.capacity} | "
                     f"Load Factor: {ht.load_factor():.2f}"
                 )
+            elif cmd == "exp":
+                run_experiment_1()
+                run_experiment_2()
             else:
                 print(f"Perintah tidak dikenal: {cmd}")
         except ValueError:
