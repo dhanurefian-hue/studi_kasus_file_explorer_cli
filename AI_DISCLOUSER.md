@@ -8,3 +8,7 @@ Log Penggunaan AI
 
 | File / function | Tool dan prompt persis | Output AI | Kesalahan atau keterbatasan (input, expected vs. actual) | Perubahan kalian (commit subject) | Verifikasi |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `bst.py` — `BST.delete()` |
+| `graph.py` — `VFSGraph.traverse_graph()` |
+| `main.py` — `main()` |
+| `experiment.py` — `run_experiments()` |
